@@ -1,0 +1,24 @@
+COMPUTER GRAPHICS LABORATORY - LAB 01
+Title: Introduction to Graphics Programming in C
+
+INTRODUCTION
+
+Computer graphics refers to the use of computers to generate, modify, and represent visual information. The images shown on a computer screen consist of tiny individual dots known as pixels. The total number of pixels available on a display is called its resolution. For example, a resolution of 640 x 480 indicates 640 pixels in width and 480 pixels in height.
+
+The C programming language supports graphical operations through the graphics.h header file. This library contains several built-in functions that allow programmers to produce visual designs, draw geometric figures, display messages, and work with different colours.
+
+Graphics programming uses a two-dimensional coordinate system to determine the position of objects on the screen. The starting point (origin) is located at the upper-left corner, represented by (0, 0). Moving right increases the X-coordinate, whereas moving downward increases the Y-coordinate.
+
+To execute a graphics program, the graphics library must first be included in the program. The initgraph() function is then called to activate the graphics environment. Once graphics mode is ready, drawing commands can be executed to produce the required output. The closegraph() function is used at the end to terminate the graphics environment.
+
+OBJECTIVES
+
+1. To become familiar with the fundamentals of computer graphics and its implementation in C.
+2. To study the screen coordinate system and understand how positions are represented.
+3. To explore graphics library functions for producing pixels, lines, circles, and rectangles.
+4. To develop graphical figures using functions for drawing arcs and ellipses.
+5. To learn the use of colours, filling patterns, and text output in graphical applications.
+
+CONCLUSION
+
+In this practical, we learned the basics of graphics programming in C. We practiced using different graphics functions to draw shapes, apply colours, fill objects, and display text. This experiment helped us understand the basic operations of computer graphics and provided a foundation for further learning.
