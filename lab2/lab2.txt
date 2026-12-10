@@ -1,0 +1,121 @@
+# Experiment: Introduction to Digital Differential Analyzer (DDA) Algorithm
+
+ Objectives
+
+1. To understand the basic concept and working principle of the Digital Differential Analyzer (DDA) line drawing algorithm.
+2. To implement the DDA algorithm using the C programming language.
+
+Introduction
+
+The Digital Differential Analyzer (DDA) is a fundamental line drawing algorithm used in computer graphics to generate 
+straight lines between two given points. It is an incremental scan conversion algorithm that converts mathematical line 
+equations into a set of pixels that can be displayed on a raster screen.
+The DDA algorithm supports lines with positive slopes, negative slopes, horizontal directions, and vertical directions. It is widely used for understanding the fundamentals of raster graphics and scan conversion techniques.
+
+Theory
+
+The DDA algorithm is based on the mathematical equation of a straight line:
+
+**m = dy / dx**
+
+Where:
+
+- `m` represents the slope of the line.
+- `dx = x2 - x1` represents the horizontal difference.
+- `dy = y2 - y1` represents the vertical difference.
+
+The algorithm calculates the incremental changes in the x and y coordinates to generate the required pixels.
+
+ 1. Calculation of Differences
+
+For two given endpoints A(x1, y1) and B(x2, y2), the coordinate differences are calculated as:
+
+- dx = x2 - x1
+- dy = y2 - y1
+
+These values determine the direction and steepness of the line.
+
+ 2. Determining the Number of Steps
+
+The number of steps depends on the greater absolute difference between dx and dy.
+
+**steps = max(|dx|, |dy|)**
+
+This ensures that the coordinate along the major axis changes by approximately one unit at every iteration.
+
+ 3. Calculation of Incremental Values
+
+The incremental changes are calculated using:
+
+- xi = dx / steps
+- yi = dy / steps
+
+These values represent how much the x and y coordinates change during each iteration.
+
+ 4. Selection of Major and Minor Axes
+
+The DDA algorithm uses two different approaches depending on the slope of the line.
+
+**Case 1: When |m| ≤ 1**
+
+When the absolute slope is less than or equal to 1, the horizontal difference is greater than or equal to 
+the vertical difference.
+
+In this situation:
+- The x-axis is considered the major axis.
+- The x-coordinate changes by approximately one pixel at each step.
+- The y-coordinate is calculated using the slope.
+
+The incremental equation becomes:
+
+y(i+1) = yi + dy/dx
+
+**Case 2: When |m| > 1**
+
+When the absolute slope is greater than 1, the vertical difference is greater than the horizontal difference.
+
+In this situation:
+- The y-axis is considered the major axis.
+- The y-coordinate changes by approximately one pixel at each step.
+- The x-coordinate is calculated using the incremental value.
+
+The incremental equation becomes:
+
+x(i+1) = xi + dx/dy
+
+ 5. Pixel Plotting
+
+After calculating the next coordinate, the values are rounded to the nearest integer because the screen
+ can display pixels only at integer coordinate positions.
+
+The `putpixel()` function is used to display each calculated point on the graphics screen.
+
+By repeating this process, the algorithm generates a sequence of pixels that visually represents a straight line.
+
+ 6. Advantages of DDA Algorithm
+
+1. It is simple and easy to understand and implement.
+2. It can draw lines in different directions and slopes.
+3. It uses incremental calculations instead of repeatedly evaluating the complete line equation.
+4. It is useful for learning basic raster graphics concepts.
+5. It requires fewer mathematical calculations than evaluating every point independently.
+
+ 7. Limitations of DDA Algorithm
+
+1. It uses floating-point calculations, which may require more processing than integer-based methods.
+2. Rounding errors can accumulate during repeated calculations.
+3. The generated line may not always be perfectly uniform.
+4. It can be less efficient than algorithms such as Bresenham's line drawing algorithm.
+
+Working Principle
+
+The DDA algorithm starts from the first endpoint and gradually moves towards the second endpoint.
+ At each iteration, it adds the calculated incremental values to the current x and y coordinates.
+
+The new coordinates are rounded to the nearest integer and plotted on the screen using the `putpixel()` function.
+
+This process continues until the algorithm reaches the final endpoint. In this way, a continuous mathematical 
+line is represented by a collection of discrete pixels.
+
+Conclusion:
+ We studied the DDA algorithm, learned to calculate coordinate differences and steps, and understood how to generate line coordinates using major and minor axes.
