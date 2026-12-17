@@ -1,0 +1,57 @@
+* Experiment: Implementation of Bresenham’s Line Drawing Algorithm
+
+** Aim
+To develop and run a C program for drawing a straight line between two given coordinates using Bresenham’s Line Drawing Algorithm.
+
+* Description
+Bresenham’s Line Drawing Algorithm is a commonly used line-generation method in computer graphics. It produces a straight line on a computer screen by selecting the most suitable pixels between two given points.
+
+The main advantage of this algorithm is that it performs calculations using only integer values rather than floating-point operations. This reduces computational complexity and makes line drawing faster and more efficient on raster displays.
+
+** Basic Concept
+The algorithm begins at the specified starting coordinate and proceeds towards the endpoint, selecting pixels one at a time.
+
+At each stage, two possible pixels are considered for the next position. A decision parameter (`p`) is used to determine which pixel is nearest to the actual line.
+
+For instance, when the current pixel is `(2, 3)`, the next position may be either `(3, 3)` or `(3, 4)`. The decision parameter determines the appropriate pixel to display, helping the plotted points follow the required straight-line path.
+
+** Algorithm
+
+**Bresenham’s Line Drawing Algorithm**  
+*(Applicable for a line with slope between 0 and 1)*
+
+1. Begin the program and provide the starting coordinates `(x0, y0)` and ending coordinates `(x1, y1)`.
+2. Calculate the horizontal and vertical differences:
+   - `dx = x1 - x0`
+   - `dy = y1 - y0`
+3. Calculate the initial decision parameter:
+
+   `p = 2 * dy - dx`
+
+4. Plot the first pixel at the starting coordinate `(x0, y0)`.
+5. Increase the X-coordinate by one for each iteration.
+6. Determine the next pixel using the decision parameter:
+   - When `p < 0`, keep the Y-coordinate unchanged and update:
+
+     `p = p + 2 * dy`
+
+   - When `p >= 0`, increase both X and Y coordinates and update:
+
+     `p = p + 2 * dy - 2 * dx`
+
+7. Repeat the above steps, plotting the selected pixels until the final coordinate is reached.
+8. Terminate the program.
+
+** Applications
+- Drawing straight lines in computer graphics.
+- Generating lines on raster display devices.
+- Creating graphical designs using CAD software.
+- Rendering lines in image-processing and graphics applications.
+
+** Tools and Technologies Used
+- **Programming Language:** C
+- **Compiler:** Turbo C++ 3.00
+- **Graphics Library:** `graphics.h`
+
+** Result
+The program for Bresenham’s Line Drawing Algorithm was successfully written and executed using C. A straight line was displayed between the specified coordinates by calculating the appropriate pixel positions with the help of an integer-based decision parameter.
